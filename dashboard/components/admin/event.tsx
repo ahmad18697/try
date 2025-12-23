@@ -6,6 +6,7 @@ import { RotateCw, PhoneCall } from "lucide-react"
 import { Loader } from "../loader"
 import Error from "../error"
 import CallDetailCard from "./call_detail_card"
+import BASE_URL from "@/lib/config"
 
 export default function Event() {
 
@@ -24,7 +25,7 @@ export default function Event() {
     setLoader(true)
     setError(false)
     try {
-      const res = await axios.get('http://localhost:3000/api/admin/call-details')
+      const res = await axios.get(`${BASE_URL}/api/admin/call-details`)
       setData(res.data.call_summary)
     } catch (err) {
       setError(true)

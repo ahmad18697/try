@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label"
 import SimpleError from "../simpleError"
 import { SimpleLoader } from "../simpleLoader"
 import { toast } from "sonner"
+import BASE_URL from "@/lib/config"
 
 export default function CSM_Member(){
 
@@ -33,7 +34,7 @@ export default function CSM_Member(){
         setLoader(true)
         setError(false)
         try{
-            const res = await axios.get('http://localhost:3000/api/admin/csm')
+            const res = await axios.get(`${BASE_URL}/api/admin/csm`)
             setData(res.data.data.users)
         }
         catch(err){
@@ -79,7 +80,7 @@ const CSM_MemberCard = ({ csm } : any) => {
             return;
         }
         try{
-            await axios.post('http://localhost:3000/api/admin/csm', {
+            await axios.post(`${BASE_URL}/api/admin/csm`, {
                 dealership_id : dealershipId,
                 csm_id : csm.id
             })
@@ -96,7 +97,7 @@ const CSM_MemberCard = ({ csm } : any) => {
         setError(false)
         setLoader(true)
         try{
-            const res = await axios.get(`http://localhost:3000/api/admin/csm/all-dealer/${csm.id}`)
+            const res = await axios.get(`${BASE_URL}/api/admin/csm/all-dealer/${csm.id}`)
             setData(res.data.assign_event)
         }
         catch(err){
@@ -177,7 +178,7 @@ const DealerList = ({dealer} : any) =>{
 
     const handleRemoveDelearship = async () => {
         try{
-            await axios.post(`http://localhost:3000/api/admin/csm/remove-dealer/${dealer.id}`)
+            await axios.post(`${BASE_URL}/api/admin/csm/remove-dealer/${dealer.id}`)
             toast('dealership removed')
         }
         catch(err){

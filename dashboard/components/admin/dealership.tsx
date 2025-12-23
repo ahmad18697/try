@@ -6,6 +6,7 @@ import { RotateCw } from "lucide-react"
 import { Loader } from "../loader"
 import Error from "../error"
 import { CarFront } from "lucide-react"
+import BASE_URL from "@/lib/config"
 
 export default function Dealership(){
 
@@ -17,7 +18,7 @@ export default function Dealership(){
         setLoader(true)
         setError(false)
         try{
-            const res = await axios.get('http://localhost:3000/api/admin/dealership')
+            const res = await axios.get(`${BASE_URL}/api/admin/dealership`)
             setData(res.data.dealer_summary)
         }
         catch(err){

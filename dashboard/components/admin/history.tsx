@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   Clock,
 } from "lucide-react"
+import BASE_URL from "@/lib/config"
 
 export default function History() {
   const [loader, setLoader] = useState(true)
@@ -28,7 +29,7 @@ export default function History() {
     setLoader(true)
     setError(false)
     try {
-      const res = await axios.get(`http://localhost:3000/api/admin/history`)
+      const res = await axios.get(`${BASE_URL}/api/admin/history`)
       setData(res.data.history_data || [])
     } catch {
       setError(true)

@@ -6,6 +6,7 @@ import { RotateCw } from "lucide-react"
 import { Loader } from "../loader"
 import Error from "../error"
 import {HistoryIcon, CarFront, CheckCircle, AlertTriangle, Clock } from "lucide-react"
+import BASE_URL from "@/lib/config"
 
 export default function History() {
   const [loader, setLoader] = useState(true)
@@ -20,7 +21,7 @@ export default function History() {
     setLoader(true)
     setError(false)
     try {
-      const res = await axios.get(`http://localhost:3000/api/cms/history`)
+      const res = await axios.get(`${BASE_URL}/api/cms/history`)
       setData(res.data.history_data || [])
     } catch {
       setError(true)

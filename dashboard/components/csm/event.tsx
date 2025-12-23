@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
+import BASE_URL from "@/lib/config"
 
 export default function Event(){
 
@@ -32,7 +33,7 @@ export default function Event(){
         setLoader(true)
         setError(false)
         try{
-            const res = await axios.get(`http://localhost:3000/api/cms/dealer-detail`)
+            const res = await axios.get(`${BASE_URL}/api/cms/dealer-detail`)
             setData(res.data.dealer_data)
         }
         catch(err){
@@ -78,7 +79,7 @@ const DealershipCard = ({ dealer } : any) => {
         setError(false)
         setLoader(true)
         try{
-            const res = await axios.get(`http://localhost:3000/api/cms/call-detail/${dealer.dealer_id}`)
+            const res = await axios.get(`${BASE_URL}/api/cms/call-detail/${dealer.dealer_id}`)
             setData(res.data.event_data)
         }
         catch(err){
@@ -91,7 +92,7 @@ const DealershipCard = ({ dealer } : any) => {
 
     const handleResolveCall = async (event_id : string, call_id : string, dealership_id : string, status : string) => {
         try{
-            await axios.post(`http://localhost:3000/api/cms/resolve-call`,{
+            await axios.post(`${BASE_URL}/api/cms/resolve-call`,{
                 event_id,
                 call_id,
                 dealership_id,
@@ -113,7 +114,7 @@ const DealershipCard = ({ dealer } : any) => {
             return;
         }
         try{
-            await axios.post(`http://localhost:3000/api/cms/send-message`,{
+            await axios.post(`${BASE_URL}/api/cms/send-message`,{
                 email,
                 message
             })
